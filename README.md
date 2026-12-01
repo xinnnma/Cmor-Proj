@@ -411,10 +411,9 @@ results unchanged. CI runs pytest only; notebooks are not executed automatically
 
 ### Remaining implementation limitations
 
-The numerical edge cases described in
-[findings and limitations](docs/FINDINGS_AND_LIMITATIONS.md) remain relevant:
-finite but extreme inputs can overflow in Linear Regression prediction or in
-regression R² calculations. Use appropriately scaled data; these cases need
-source-code changes and dedicated regression tests to be fully addressed.
-The existing package and test files are unchanged. Notebook 07 adds numerical
-assertions but does not add pytest cases or change the package's public API.
+### Remaining implementation limitations
+
+Logistic Regression has no regularization or early stopping, so weights can grow
+without bound on perfectly separable data. See
+[findings and limitations](docs/FINDINGS_AND_LIMITATIONS.md) for details.
+Notebook 07 adds numerical assertions but does not change the package API.
