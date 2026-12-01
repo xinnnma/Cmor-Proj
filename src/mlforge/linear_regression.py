@@ -107,7 +107,11 @@ class LinearRegression:
             raise ValueError(
                 f"X must have {self.n_features_in_} features; received {X.shape[1]}."
             )
-        return X @ self.coef_ + self.intercept_
+        with np.errstate(over="ignore", invalid="ignore"):
+            predictions = X @ self.coef_ + self.intercept_
+        if not np.all(np.isfinite(predictions)):
+            raise ValueError("Numerical overflow during prediction; scale the input features.")
+        return predictions
 
     def score(self, X: ArrayLike, y: ArrayLike) -> float:
         """Return R² = 1 - sum((y - prediction)²) / sum((y - mean(y))²).
@@ -123,8 +127,11 @@ class LinearRegression:
             raise ValueError("R-squared requires at least two samples.")
         if np.all(y == y[0]):
             raise ValueError("R-squared is undefined when y is constant.")
-        residual_sum = np.sum((y - predictions) ** 2)
-        total_sum = np.sum((y - np.mean(y)) ** 2)
+        with np.errstate(over="ignore", invalid="ignore"):
+            residual_sum = np.sum((y - predictions) ** 2)
+            total_sum = np.sum((y - np.mean(y)) ** 2)
+        if not (np.isfinite(residual_sum) and np.isfinite(total_sum)):
+            raise ValueError("Numerical overflow while computing R-squared; scale y.")
         return float(1.0 - residual_sum / total_sum)
 
     def test_score_raises_on_overflow():
