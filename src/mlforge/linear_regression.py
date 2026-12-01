@@ -136,9 +136,9 @@ class LinearRegression:
 
     def test_score_raises_on_overflow():
         y = [1e200, -1e200, 1e200]
-    model = LinearRegression().fit([[1.0], [2.0], [3.0]], y)
-    with pytest.raises(ValueError, match="overflow"):
-        model.score([[1.0], [2.0], [3.0]], y)
+        model = LinearRegression().fit([[1.0], [2.0], [3.0]], y)
+        with pytest.raises(ValueError, match="overflow"):
+            model.score([[1.0], [2.0], [3.0]], y)
         
     def test_predict_raises_on_overflow():
         model = LinearRegression().fit([[1.0], [2.0]], [0.0, 1e300])
