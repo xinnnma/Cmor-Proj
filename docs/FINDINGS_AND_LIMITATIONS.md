@@ -1,7 +1,8 @@
 # Findings, limitations and verification of the supplement
 
 This document synthesizes the original two-model project and the additions-only
-analysis. It does not modify or repair the original implementations. Read it with
+analysis. It does not modify the original Linear and Logistic Regression implementations;
+Ridge Regression was added later in a separate module. Read it with
 [the notebook guide](../notebooks/README.md) and [DATASETS.md](DATASETS.md).
 
 ## Research questions and findings
