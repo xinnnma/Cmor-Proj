@@ -12,6 +12,7 @@ copied into notebooks or replaced by scikit-learn estimators.
 | [04_cross_validation.ipynb](04_cross_validation.ipynb) | Evaluate both models with five-fold cross-validation on the training partition, fit preprocessing separately within each fold, and compare against simple baselines. |
 | [05_model_mathematics.ipynb](05_model_mathematics.ipynb) | Examine least-squares geometry, feature scaling, coefficient interpretation, and numerical checks of logistic regression gradients. |
 | [06_extended_evaluation.ipynb](06_extended_evaluation.ipynb) | Evaluate probability quality, ROC and calibration plots, threshold tradeoffs, and expanded cross-validation metrics. |
+| [07_model_selection_and_optimization.ipynb](07_model_selection_and_optimization.ipynb) | Select Ridge alpha with nested cross-validation, show coefficient shrinkage, test logistic optimization sensitivity, and compare against independent scikit-learn references. |
 
 ## Install the environment
 
@@ -30,7 +31,7 @@ notebooks afterward does not need internet or dataset downloads.
 ## Run in VS Code
 
 1. Open the MLForge folder and use the Python and Jupyter extensions.
-2. Open any of the six notebooks.
+2. Open any of the seven notebooks.
 3. In **Select Kernel**, choose **Python Environments** and the interpreter
    inside MLForge's `.venv` folder.
 4. Restart the kernel and choose **Run All**. Save the notebook to retain
@@ -44,7 +45,7 @@ Do not add source directories to `sys.path` or copy model code into a notebook.
 ## Optional terminal execution
 
 To make the environment explicit for Jupyter's command-line tools, register
-the project kernel on your machine and then execute all six notebooks:
+the project kernel on your machine and then execute all seven notebooks:
 
 ```bash
 uv run --locked python -m ipykernel install --user --name mlforge --display-name "Python (MLForge)"
@@ -54,7 +55,7 @@ uv run --locked jupyter nbconvert --to notebook --execute --inplace \
 ```
 
 Kernel registration is local to your machine. The execution command updates
-the saved outputs in the six notebook files. The same notebooks can also
+the saved outputs in the seven notebook files. The same notebooks can also
 be run interactively in VS Code without registering a command-line kernel.
 
 ## Reproducibility and data handling
@@ -89,10 +90,10 @@ performance on new populations.
 
 ## Reading the saved results
 
-The six notebooks contain twelve figures in total: three for data
+The seven notebooks contain sixteen figures in total: three for data
 exploration, three for Linear Regression, three for Logistic Regression,
-one for cross-validation, and two for extended evaluation. The model
-mathematics notebook contains numerical tables rather than figures.
+one for cross-validation, two for extended evaluation, and four for model
+selection and optimization.
 
 | Notebook | Saved evaluation results |
 | --- | --- |
