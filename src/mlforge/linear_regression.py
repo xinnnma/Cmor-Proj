@@ -135,7 +135,7 @@ class LinearRegression:
         return float(1.0 - residual_sum / total_sum)
 
     def test_score_raises_on_overflow():
-    y = [1e200, -1e200, 1e200]
+        y = [1e200, -1e200, 1e200]
     model = LinearRegression().fit([[1.0], [2.0], [3.0]], y)
     with pytest.raises(ValueError, match="overflow"):
         model.score([[1.0], [2.0], [3.0]], y)
