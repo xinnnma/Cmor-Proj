@@ -1,7 +1,8 @@
 # Unit tests
 
-The November 13, 2026 integration run verified **156 passing cases**:
-57 Linear Regression, 95 Logistic Regression, and four reference checks.
+The suite contains **178 passing test cases**: 57 Linear Regression, 95 Logistic
+Regression, four reference checks, ten additional mathematical checks, and 12
+Ridge Regression cases.
 
 `test_linear_regression.py` checks the implemented NumPy model against
 analytical solutions. Coverage includes predictions, multiple features,
@@ -21,6 +22,15 @@ and checks predictions when features are exactly linearly dependent.
 For Logistic Regression, it checks that training loss remains finite
 and decreases overall, and that predicted probabilities are finite,
 lie between zero and one, and sum to one for each sample.
+
+`test_additional_mathematics.py` adds ten cases checking least-squares residual
+orthogonality, prediction invariance under affine feature scaling for full-rank
+designs, and logistic gradient updates against numerical derivatives and an
+independent two-step calculation.
+
+`test_ridge_regression.py` checks Ridge against `numpy.linalg.lstsq` at alpha
+zero, coefficient shrinkage, rank deficiency, optional intercepts, parameter
+validation, unfitted models, and feature-count validation.
 
 Name test files `test_*.py` and import the installed `mlforge` package. From the
 project root, run `uv run --locked pytest -v`. GitHub Actions runs this same
