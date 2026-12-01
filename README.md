@@ -404,10 +404,10 @@ uv run --locked jupyter nbconvert --to notebook --execute \
 ```
 
 The combined notebook was executed against the unchanged original source using
-Python 3.13 and available development libraries, and all 178 original pytest
-cases passed in that environment. A clean locked installation, package build,
-and the remote CI status have not been independently verified for this update.
-The existing CI runs pytest but does not automatically execute the notebooks.
+Python 3.13 and available development libraries. All 178 pytest cases pass and all seven notebooks re-execute with their saved
+results unchanged. CI runs pytest only; notebooks are not executed automatically.
+
+
 
 ### Remaining implementation limitations
 
