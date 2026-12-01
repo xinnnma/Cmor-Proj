@@ -63,7 +63,7 @@ class LinearRegression:
     def __init__(self, fit_intercept: bool = True) -> None:
         if not isinstance(fit_intercept, (bool, np.bool_)):
             raise ValueError("fit_intercept must be a boolean.")
-        self.fit_intercept = fit_intercept
+        self.fit_intercept = bool(fit_intercept)
         self.coef_: NDArray[np.float64] | None = None
         self.intercept_: float | None = None
         self.n_features_in_: int | None = None
@@ -126,3 +126,14 @@ class LinearRegression:
         residual_sum = np.sum((y - predictions) ** 2)
         total_sum = np.sum((y - np.mean(y)) ** 2)
         return float(1.0 - residual_sum / total_sum)
+
+    def test_score_raises_on_overflow():
+    y = [1e200, -1e200, 1e200]
+    model = LinearRegression().fit([[1.0], [2.0], [3.0]], y)
+    with pytest.raises(ValueError, match="overflow"):
+        model.score([[1.0], [2.0], [3.0]], y)
+        
+    def test_predict_raises_on_overflow():
+        model = LinearRegression().fit([[1.0], [2.0]], [0.0, 1e300])
+        with pytest.raises(ValueError, match="overflow"):
+            model.predict([[1e300]])
