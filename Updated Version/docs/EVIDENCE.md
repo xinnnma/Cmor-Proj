@@ -10,9 +10,6 @@
 | Evaluation | 5 | [Data contracts](DATASETS.md) document provenance and sampling. Notebooks 04, 06–10 cover fold-local preprocessing, baselines, class recall, subgroup sizes, variability, and evaluation limitations. |
 | Collaboration | 5 | [Original contribution evidence](FINAL_INTEGRATION.md) records named work, branches and PRs. The latest hosted review, commit history and Actions result must be verified on GitHub. |
 
-## Final repository handoff
-
-Apply this archive over a branch of the team's existing repository so the original history remains attached. Review changes with `git diff --stat` and `git diff --check`. Open a pull request that explains the changes, the tests run, and a representative result. Ask another contributor to inspect a mathematical implementation and its corresponding notebook. Link the resulting review and passing Actions run on the submission commit before merging. Record individual contributions according to the work actually performed and course rules on assisted work.
 
 ## Verification details
 
