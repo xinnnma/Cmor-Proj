@@ -6,9 +6,11 @@ MLForge is a NumPy machine-learning package for a Rice CMOR 438 / INDE 577 group
 
 ## Install and run
 
-The package supports Python 3.11 or newer. The workflow tests Python 3.11 and 3.12 and the committed uv lockfile. Install [uv](https://docs.astral.sh/uv/getting-started/installation/), clone the [team repository](https://github.com/xinnnma/Cmor-Proj), then open a terminal in the directory containing `pyproject.toml`.
+The package supports Python 3.11 or newer. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and clone the [team repository](https://github.com/xinnnma/Cmor-Proj). Run the project commands from the **repository root**, which now contains `pyproject.toml`, `uv.lock`, `src/`, and `notebooks/`. GitHub Actions installs the locked environment and runs the package imports and tests on Python 3.12 from this same directory.
 
 ```bash
+git clone https://github.com/xinnnma/Cmor-Proj.git MLForge
+cd MLForge
 uv sync --locked --dev --python 3.12
 uv run --locked pytest -q
 uv run --locked ruff check src tests scripts
@@ -16,7 +18,7 @@ uv run --locked ruff format --check src tests scripts
 uv run --locked python scripts/check_notebooks.py
 ```
 
-Open any notebook in VS Code or Jupyter using the project's Python environment and choose **Restart Kernel and Run All**. Each notebook runs independently. The command above validates and executes every notebook in a fresh Jupyter kernel process. To save regenerated copies elsewhere, append `--output-dir executed` to the final command. All data come with scikit-learn after the locked installation.
+For an existing checkout, start in the MLForge repository root and run the commands beginning with `uv sync`. Open any notebook in VS Code or Jupyter using the root `.venv` environment and choose **Restart Kernel and Run All**. Each notebook runs independently. The final command validates and executes all fifteen notebooks without changing the saved files. To save regenerated copies elsewhere, append `--output-dir executed` to that command. Lint, formatting, and notebook execution are local checks; the current hosted workflow runs imports and tests. All data come with scikit-learn after the locked installation.
 
 ## Required algorithms and teaching notebooks
 
@@ -56,7 +58,7 @@ Supervised models expose `fit(X, y)` and `predict(X)`. Their `score(X, y)` metho
 | `notebooks/` | Fifteen independent, executed teaching notebooks |
 | `tests/` | Analytical examples, edge cases, contracts, reproducibility and reference comparisons |
 | `scripts/check_notebooks.py` | Fresh-kernel execution and notebook-format validation |
-| `.github/workflows/ci.yml` | Locked clean install, tests, lint, formatting and notebook execution on pushes and PRs |
+| `.github/workflows/ci.yml` | Locked root-environment install, package import checks and pytest with coverage on Python 3.12 for pushes and PRs |
 | `docs/` | Data dictionary, model interpretation, rubric evidence and original team contribution records |
 
 ## Datasets, attribution and access
