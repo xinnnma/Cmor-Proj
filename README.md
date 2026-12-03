@@ -5,6 +5,16 @@ Learning** at Rice University, taught by Professor Randy R. Davila. The goal is
 to build a small, understandable Python machine learning package and explain
 its use through Jupyter notebooks.
 
+The notebooks ask how well baseline health measurements predict later diabetes
+progression, how reliably cell measurements distinguish malignant specimens, and
+which structure survives when diagnosis labels are withheld. They connect model
+equations to reusable implementations, compare against simple baselines, and examine
+errors and variability.
+
+The expanded [V2 materials](Update%20v2/README.md) and
+[V2 notebooks](Update%20v2/notebooks/README.md) remain in the existing
+`Update v2/` directory.
+
 The package provides NumPy Linear Regression, binary Logistic Regression,
 and Ridge Regression (available from its submodule). Seven notebooks cover
 data exploration, preprocessing, modeling, held-out evaluation, cross-validation,
