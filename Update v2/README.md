@@ -1,25 +1,22 @@
 # MLForge
 
-[Official repository homepage](../README.md) · [V2 notebook reading guide](notebooks/README.md)
-
 [![Project checks](https://github.com/xinnnma/Cmor-Proj/actions/workflows/ci.yml/badge.svg)](https://github.com/xinnnma/Cmor-Proj/actions/workflows/ci.yml)
 
 MLForge is a NumPy machine-learning package for a Rice CMOR 438 / INDE 577 group project. The notebooks ask how well baseline health measurements predict later diabetes progression, how reliably cell measurements distinguish malignant specimens, and which structure survives when diagnosis labels are withheld. They connect model equations to reusable implementations, compare against simple baselines, and examine errors and variability.
 
 ## Install and run
 
-The V2 package supports Python 3.11 or newer. Install [uv](https://docs.astral.sh/uv/getting-started/installation/), clone the [team repository](https://github.com/xinnnma/Cmor-Proj), and run these commands from **`Update v2/`**, which contains this version's `pyproject.toml`. From the repository root, use `cd "Update v2"` first. Its `.venv` is separate from the earlier root package's environment.
+The package supports Python 3.11 or newer. The workflow tests Python 3.11 and 3.12 and the committed uv lockfile. Install [uv](https://docs.astral.sh/uv/getting-started/installation/), clone the [team repository](https://github.com/xinnnma/Cmor-Proj), then open a terminal in the directory containing `pyproject.toml`.
 
 ```bash
-uv sync --locked --dev
+uv sync --locked --dev --python 3.12
 uv run --locked pytest -q
 uv run --locked ruff check src tests scripts
 uv run --locked ruff format --check src tests scripts
+uv run --locked python scripts/check_notebooks.py
 ```
 
-Open a V2 notebook in VS Code using **`Update v2/.venv`** and choose **Restart Kernel and Run All** when re-execution is needed. Each notebook runs independently. To deliberately validate and execute all fifteen, run `uv run --locked python scripts/check_notebooks.py` from this directory. It leaves saved files untouched; append `--output-dir executed` to save regenerated copies elsewhere. All data come with scikit-learn after the locked installation.
-
-The current V2 suite passes **253 tests** with **99.88% combined line/branch coverage**, and its Ruff lint and format checks pass. These checks were verified locally on Python 3.11.4. The linked GitHub workflow tests the **earlier root package on Python 3.12**; it does not run V2 tests, lint, formatting, or notebook execution.
+Open any notebook in VS Code or Jupyter using the project's Python environment and choose **Restart Kernel and Run All**. Each notebook runs independently. The command above validates and executes every notebook in a fresh Jupyter kernel process. To save regenerated copies elsewhere, append `--output-dir executed` to the final command. All data come with scikit-learn after the locked installation.
 
 ## Required algorithms and teaching notebooks
 
@@ -59,7 +56,7 @@ Supervised models expose `fit(X, y)` and `predict(X)`. Their `score(X, y)` metho
 | `notebooks/` | Fifteen independent, executed teaching notebooks |
 | `tests/` | Analytical examples, edge cases, contracts, reproducibility and reference comparisons |
 | `scripts/check_notebooks.py` | Fresh-kernel execution and notebook-format validation |
-| [`../.github/workflows/ci.yml`](../.github/workflows/ci.yml) | Root-package locked install, import checks and tests on pushes and PRs; run the V2 checks above locally |
+| `.github/workflows/ci.yml` | Locked clean install, tests, lint, formatting and notebook execution on pushes and PRs |
 | `docs/` | Data dictionary, model interpretation, rubric evidence and original team contribution records |
 
 ## Datasets, attribution and access
@@ -79,7 +76,7 @@ KNN is sensitive to scaling, trees to sample composition, and the network to ini
 
 ## Contributions and repository history
 
-The team members are Xin, Huishan, Sandy, Jenny and Freya. The [contribution record](docs/FINAL_INTEGRATION.md) documents the earlier work, including [the original cross-validation PR](https://github.com/xinnnma/Cmor-Proj/pull/1), [integration PR #2](https://github.com/xinnnma/Cmor-Proj/pull/2), and [its historical Actions run](https://github.com/xinnnma/Cmor-Proj/actions/runs/43525352870). The workflow badge links to subsequent hosted root-package checks. See the [official homepage](../README.md#contributions-and-repository-history) for current navigation and group attribution.
+The original team members are Xin, Huishan, Sandy, Jenny and Freya. The [contribution record](docs/FINAL_INTEGRATION.md) documents the earlier work, including [the original cross-validation PR](https://github.com/xinnnma/Cmor-Proj/pull/1), [integration PR #2](https://github.com/xinnnma/Cmor-Proj/pull/2), and [its historical Actions run](https://github.com/xinnnma/Cmor-Proj/actions/runs/43525352870). The workflow badge links to subsequent hosted checks. The [rubric evidence table](docs/EVIDENCE.md) maps the project files to the grading criteria.
 
 ## Code and data terms
 

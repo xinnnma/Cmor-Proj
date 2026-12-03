@@ -1,11 +1,5 @@
 # Notebooks
 
-This folder preserves the **seven earlier notebooks**. The current V2 package
-has [fifteen teaching notebooks](../Update%20v2/notebooks/README.md), including
-neighbors, neural networks, trees, ensembles, PCA, and clustering. Both sets
-remain in the repository: **22 notebook files in total**. See the
-[official homepage](../README.md) for the complete project.
-
 These notebooks use the installed MLForge package and scikit-learn's bundled
 datasets. The model implementations are imported from `mlforge`; they are not
 copied into notebooks or replaced by scikit-learn estimators.
@@ -27,10 +21,6 @@ From the MLForge repository root, run:
 ```bash
 uv sync --locked --dev
 ```
-
-Use the **root `.venv`** for this folder. V2 notebooks use
-`Update v2/.venv` and their own locked package installation; choosing the
-matching environment prevents imports from silently using the other version.
 
 The development group includes pandas, matplotlib, scikit-learn, nbconvert,
 and the existing IPython kernel and pytest tools. NumPy remains the package's
@@ -71,15 +61,14 @@ be run interactively in VS Code without registering a command-line kernel.
 ## Reproducibility and data handling
 
 - Install the locked environment with `uv sync --locked --dev`.
-- Each original outer split uses 20% test data and `random_state=42`; classification also uses
+- Each split uses 20% test data and `random_state=42`; classification also uses
   stratification to preserve class proportions.
 - Diabetes uses raw features (`scaled=False`) rather than the loader's
   normalization over all observations.
 - Exploration uses training rows. Scalers learn training means and standard
   deviations only, then transform the held-out features without refitting.
-- MLForge models and scalers fit only the current fitting rows. Notebook 07
-  chooses settings using development-fold validation; the original test rows
-  are excluded from that search.
+- MLForge models fit training data only. Test targets are used only for
+  evaluation, and model settings are fixed before evaluation.
 - Breast Cancer labels are **0 = malignant, 1 = benign**; probability columns
   follow that order. Both datasets are bundled with scikit-learn.
 - Keep the saved metrics, concise tables, and figures for GitHub viewing.
@@ -98,23 +87,6 @@ No hyperparameter or threshold is selected. The original holdout
 results had already been viewed before these additions; they are not
 a new independent test. These demonstrations do not establish
 performance on new populations.
-
-Notebook 07 compares the best selected score with a nested evaluation of the
-selection procedure. Its saved Ridge improvement disappears under nested
-cross-validation. Its optimization plots separate decreasing training loss
-from validation probability quality, so the best grid result is not presented
-as a fresh test score.
-
-## Suggested reading paths
-
-Read **01–04** for the end-to-end workflow: the data, a regression target,
-binary diagnosis, and variation across folds. Read **05–07** for the numerical
-checks, probability interpretation, and distinction between model selection
-and evaluation. Every notebook can also be read independently with its saved
-tables and figures.
-
-The parallel [V2 guide](../Update%20v2/notebooks/README.md) explains its expanded
-sequence and the different internal-check and unsupervised evaluation designs.
 
 ## Reading the saved results
 
