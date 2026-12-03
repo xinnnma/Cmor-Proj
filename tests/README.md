@@ -1,8 +1,10 @@
 # Unit tests
 
-The suite contains **178 passing test cases**: 57 Linear Regression, 95 Logistic
+The suite contains **207 passing test cases**: 57 Linear Regression, 95 Logistic
 Regression, four reference checks, ten additional mathematical checks, and 12
-Ridge Regression cases.
+Ridge Regression cases, plus 29 added-feature cases for Ridge, the package scaler,
+and cross-validation utilities. These counts refer to the root package; the
+[separate V2 suite](../Update%20v2/tests/README.md) runs from `Update v2/`.
 
 `test_linear_regression.py` checks the implemented NumPy model against
 analytical solutions. Coverage includes predictions, multiple features,

@@ -1,17 +1,23 @@
-# MLForge — A Machine Learning Package Built from Scratch
+# MLForge
 
-MLForge is a group final project for **CMOR 438 / INDE 577: Data Science & Machine
-Learning** at Rice University, taught by Professor Randy R. Davila. The goal is
-to build a small, understandable Python machine learning package and explain
-its use through Jupyter notebooks.
+[![Project checks](https://github.com/xinnnma/Cmor-Proj/actions/workflows/ci.yml/badge.svg)](https://github.com/xinnnma/Cmor-Proj/actions/workflows/ci.yml)
 
-The package provides NumPy Linear Regression, binary Logistic Regression,
-and Ridge Regression (available from its submodule). Seven notebooks cover
-data exploration, preprocessing, modeling, held-out evaluation, cross-validation,
-model mathematics, extended evaluation, regularization and optimization,
-with saved results and figures.
+**A Machine Learning Package Built from Scratch** — a Rice University
+**CMOR 438 / INDE 577** group project taught by Professor Randy R. Davila.
 
-## Group Members
+MLForge is a NumPy machine-learning package. Its notebooks ask how well baseline
+health measurements predict later diabetes progression, how reliably cell
+measurements distinguish malignant specimens, and which structure remains when
+diagnosis labels are withheld. They connect equations to reusable implementations,
+compare simple baselines, and explain errors and variability.
+
+The **V2 package and its fifteen teaching notebooks** are in
+[`Update v2/`](Update%20v2/README.md). The earlier root package and its
+[seven notebooks](notebooks/README.md) remain available for reproduction.
+The two directories contain separate installable versions of `mlforge`; use
+the environment belonging to the notebook set you are reading.
+
+## Group members
 
 - Xin
 - Huishan
@@ -19,246 +25,124 @@ with saved results and figures.
 - Jenny
 - Freya
 
-Git history records Xin's package, models, original tests and notebooks;
-Huishan's evaluation and documentation updates; Sandy's reference tests and
-GitHub Actions workflow; Jenny's cross-validation notebook; and Freya's README
-and testing guidance. Commit evidence appears in the
-[integration report](docs/FINAL_INTEGRATION.md#verified-contributions).
+The final deliverable is the [GitHub repository](https://github.com/xinnnma/Cmor-Proj).
+No presentation is required, per the team's instructor update.
 
-## Project contents
+## Install and run
 
-- Three reusable estimators implemented with NumPy, without scikit-learn models.
-- Seven independent Jupyter notebooks with sixteen saved figures.
-- 178 pytest test cases covering numerical results, input validation, edge cases, and mathematical properties.
-- Installation and usage examples, a final audit, and an integration report.
-
-The final deliverable is this GitHub repository. No presentation is required,
-per the team's instructor update.
-
-Public repository: [xinnnma/Cmor-Proj](https://github.com/xinnnma/Cmor-Proj).
-The GitHub repository keeps the name `Cmor-Proj`; the project and Python
-package are named MLForge and `mlforge`, respectively.
-
-## Project layout
-
-```text
-MLForge/
-├── .github/
-│   └── workflows/
-│       └── ci.yml
-├── .gitignore
-├── README.md
-├── pyproject.toml
-├── uv.lock
-├── docs/
-│   ├── CROSS_VALIDATION_CONTRIBUTION_NOTES.txt
-│   ├── DATASETS.md
-│   ├── FINAL_AUDIT.md
-│   ├── FINAL_INTEGRATION.md
-│   ├── FINDINGS_AND_LIMITATIONS.md
-│   └── PRESENTATION.md
-├── src/
-│   └── mlforge/
-│       ├── __init__.py
-│       ├── linear_regression.py
-│       ├── logistic_regression.py
-│       └── ridge_regression.py
-├── notebooks/
-│   ├── README.md
-│   ├── 01_data_exploration.ipynb
-│   ├── 02_linear_regression.ipynb
-│   ├── 03_logistic_regression.ipynb
-│   ├── 04_cross_validation.ipynb
-│   ├── 05_model_mathematics.ipynb
-│   ├── 06_extended_evaluation.ipynb
-│   └── 07_model_selection_and_optimization.ipynb
-└── tests/
-    ├── README.md
-    ├── test_linear_regression.py
-    ├── test_logistic_regression.py
-    ├── test_reference_consistency.py
-    ├── test_additional_mathematics.py
-    └── test_ridge_regression.py
-```
-
-`src/mlforge/` holds reusable package code. `notebooks/` contains the course
-demonstrations, and `tests/` contains the unit tests. `uv.lock` records
-resolved dependency versions for a reproducible environment.
-
-## Local setup
-
-Requires Python **3.11 or newer** and [uv](https://docs.astral.sh/uv/).
-For a new checkout:
+Use Python **3.11 or newer** and [uv](https://docs.astral.sh/uv/getting-started/installation/).
+For the V2 implementation, start with a new checkout:
 
 ```bash
 git clone https://github.com/xinnnma/Cmor-Proj.git MLForge
 cd MLForge
+cd "Update v2"
+uv sync --locked --dev
+uv run --locked python -c "import mlforge; print(mlforge.__file__)"
+uv run --locked pytest -q
 ```
 
-From the MLForge project folder, install the locked environment:
+The import path should point inside `Update v2/src/mlforge/`. The locked setup
+creates `Update v2/.venv` and installs the V2 package in editable mode. NumPy
+is the only runtime dependency; plotting, notebook tools, tests, and
+scikit-learn belong to the development environment. Scikit-learn supplies
+bundled data, utilities, and selected independent numerical references.
+
+Open a V2 notebook in VS Code and select **`Update v2/.venv`** as its Python
+kernel. Each notebook is independent; see the
+[V2 reading guide](Update%20v2/notebooks/README.md) for the suggested order.
+After environment installation, the notebooks require no external dataset files
+or downloads.
+
+From `Update v2/`, additional local checks are:
+
+```bash
+uv run --locked ruff check src tests scripts
+uv run --locked ruff format --check src tests scripts
+```
+
+To deliberately re-execute all fifteen V2 notebooks, run
+`uv run --locked python scripts/check_notebooks.py` from that same directory.
+It validates and executes each notebook independently without replacing the
+saved files. Add `--output-dir executed` to save regenerated copies elsewhere.
+
+<details>
+<summary>Reproduce the earlier root package and seven notebooks</summary>
+
+From the repository root, run:
 
 ```bash
 uv sync --locked --dev
 uv run --locked python -c "import mlforge; print(mlforge.__file__)"
+uv run --locked pytest -q
 ```
 
-`uv sync` creates a local `.venv` and installs MLForge in editable mode along
-with NumPy and the development tools. Changes to package source files
-are then available without reinstalling the package. See the
-[uv project documentation](https://docs.astral.sh/uv/concepts/projects/config/)
-for packaging details.
+Select the root `.venv` for notebooks in `notebooks/`. This version contains
+Linear Regression, Logistic Regression, Ridge Regression, and preprocessing
+and cross-validation utilities. Its [reading guide](notebooks/README.md)
+describes setup and optional execution. The lockfiles select dependencies for
+each Python/platform combination; the two environments should be kept separate.
 
-In VS Code, use the Python and Jupyter extensions and select the interpreter
-or notebook kernel from this project's `.venv`. Notebook tools and test tools
-are development dependencies; NumPy is the package's only runtime dependency.
-The development group also includes pandas, matplotlib, scikit-learn, and
-nbconvert for notebook analysis, plots, bundled datasets, and execution.
+</details>
 
-## Linear Regression
+## Required algorithms and teaching notebooks
 
-`LinearRegression` fits the model `y = X @ coef_ + intercept_` by minimizing
-the sum of squared prediction errors. With `fit_intercept=True` (the default),
-the design matrix adds a column of ones for the intercept. With
-`fit_intercept=False`, the intercept is fixed at zero.
+| Topic | Package class and source | Primary notebook | Implemented behavior |
+|---|---|---|---|
+| Linear regression | [`LinearRegression`](Update%20v2/src/mlforge/linear_regression.py) | [02_linear_regression](Update%20v2/notebooks/02_linear_regression.ipynb) | Minimum squared residuals via a least-squares solve. |
+| Logistic regression | [`LogisticRegression`](Update%20v2/src/mlforge/logistic_regression.py) | [03_logistic_regression](Update%20v2/notebooks/03_logistic_regression.ipynb) | Binary cross-entropy via batch gradient descent. |
+| Neural network | [`MLPClassifier`](Update%20v2/src/mlforge/neural_network.py) | [09_neural_network](Update%20v2/notebooks/09_neural_network.ipynb) | One tanh hidden layer, binary output and explicit backpropagation. |
+| K-nearest neighbors | [`KNeighborsClassifier`](Update%20v2/src/mlforge/neighbors.py) | [08_knn](Update%20v2/notebooks/08_knn.ipynb) | Euclidean search, numeric labels and majority vote. |
+| Classification tree | [`DecisionTreeClassifier`](Update%20v2/src/mlforge/trees.py) | [10_trees](Update%20v2/notebooks/10_trees.ipynb) | Threshold splits minimize weighted Gini impurity. |
+| Regression tree | [`DecisionTreeRegressor`](Update%20v2/src/mlforge/trees.py) | [10_trees](Update%20v2/notebooks/10_trees.ipynb) | Threshold splits minimize within-child squared error. |
+| Random forest | [`RandomForestClassifier`](Update%20v2/src/mlforge/ensembles.py) | [11_random_forest](Update%20v2/notebooks/11_random_forest.ipynb) | Bootstrap trees, per-node feature sampling and majority vote. |
+| Additional ensemble | [`GradientBoostingRegressor`](Update%20v2/src/mlforge/ensembles.py) | [12_gradient_boosting](Update%20v2/notebooks/12_gradient_boosting.ipynb) | Add shallow regression trees fitted to successive residuals. |
+| PCA | [`PCA`](Update%20v2/src/mlforge/decomposition.py) | [13_pca](Update%20v2/notebooks/13_pca.ipynb) | Training-mean centering and singular-vector projection. |
+| K-means | [`KMeans`](Update%20v2/src/mlforge/clustering.py) | [14_kmeans](Update%20v2/notebooks/14_kmeans.ipynb) | Alternate assignment and centroid updates; select minimum inertia over restarts. |
+| DBSCAN | [`DBSCAN`](Update%20v2/src/mlforge/clustering.py) | [15_dbscan](Update%20v2/notebooks/15_dbscan.ipynb) | Core-neighborhood expansion, border membership and noise. |
+| Supplemental Ridge regression | [`RidgeRegression`](Update%20v2/src/mlforge/ridge_regression.py) | [07_model_selection_and_optimization](Update%20v2/notebooks/07_model_selection_and_optimization.ipynb) | Squared loss plus an L2 penalty with an unpenalized intercept. |
 
-Training uses [`numpy.linalg.lstsq`](https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html)
-without scikit-learn. This avoids explicitly inverting a matrix and handles
-rank-deficient or underdetermined designs by selecting the minimum-norm
-least-squares solution. With redundant features, coefficients need not be
-unique; interpret them with care.
+Notebook 01 introduces the data and the project scaler. Notebook 04 examines variation across folds, 05 checks model mathematics, and 06 investigates probability quality, threshold tradeoffs and subgroup behavior. Notebook 07 adds nested model selection and independent numerical references. See the [complete reading guide](Update%20v2/notebooks/README.md) and [regression API examples](Update%20v2/docs/REGRESSION_API.md).
 
-After local setup, run this example in Python:
+## Package use
+
+With the V2 environment active:
 
 ```python
-import numpy as np
-from mlforge import LinearRegression
+from mlforge import DecisionTreeRegressor
 
-X = np.array([[0.0], [1.0], [2.0], [3.0]])
-y = np.array([1.0, 3.0, 5.0, 7.0])  # y = 2x + 1
-
-model = LinearRegression().fit(X, y)
-predictions = model.predict([[4.0], [5.0]])
-r_squared = model.score(X, y)
-
-np.testing.assert_allclose(model.coef_, [2.0], atol=1e-10)
-np.testing.assert_allclose(model.intercept_, 1.0, atol=1e-10)
-np.testing.assert_allclose(predictions, [9.0, 11.0], atol=1e-10)
-np.testing.assert_allclose(r_squared, 1.0, atol=1e-10)
-print(predictions)  # [ 9. 11.]
-print(r_squared)    # 1.0
+model = DecisionTreeRegressor(max_depth=1).fit([[0], [1], [2], [3]], [2, 2, 8, 8])
+assert model.predict([[0.5], [2.5]]).tolist() == [2.0, 8.0]
 ```
 
-- `fit(X, y)` trains the model and returns `self`. Learned attributes are
-  `coef_`, `intercept_`, and `n_features_in_`.
-- `predict(X)` returns a one-dimensional array of predictions.
-- `score(X, y)` computes R² as `1 - residual_sum_of_squares / total_sum_of_squares`.
-  A perfect fit scores 1.0; scores can be negative. R² is undefined for fewer
-  than two samples or a constant target; this implementation raises
-  `ValueError` in those cases.
-
-Use finite, real numeric values. `X` may have shape `(n_samples, n_features)`
-or `(n_samples,)` for a single feature. For several features in one sample,
-use a 2D row such as `[[x1, x2]]`. `y` must have shape `(n_samples,)`, with
-one target per sample. Empty inputs, incompatible shapes, nonnumeric values,
-complex values, NaN, and infinity raise `ValueError`. Prediction requires the
-same number of features as training. Calling `predict` or `score` before
-`fit` raises `RuntimeError`.
-
-## Logistic Regression
-
-`LogisticRegression` performs binary classification with labels 0 and 1. A
-linear score `z = X @ coef_ + intercept_` is mapped to the probability of
-class 1 by the sigmoid function `p = 1 / (1 + exp(-z))`. Predictions use
-class 1 when `p >= 0.5`, including ties, and class 0 otherwise.
-
-Training uses batch gradient descent to minimize mean binary cross-entropy,
-`mean(-y*log(p) - (1-y)*log(1-p))`. Starting from zero weights, each update
-subtracts the learning rate times the gradient `A.T @ (p-y) / n_samples`.
-Here `A` is the feature matrix with an optional column of ones for the
-intercept. All samples contribute to every update; no randomness is used.
-
-The sigmoid uses separate branches to avoid exponential overflow. Loss is
-calculated from logits with
-[`numpy.logaddexp`](https://numpy.org/doc/stable/reference/generated/numpy.logaddexp.html)
-to avoid taking the logarithm of a probability rounded to zero.
-
-| Parameter | Default | Meaning |
-| --- | --- | --- |
-| `learning_rate` | `0.1` | Positive, finite gradient descent step size. |
-| `max_iter` | `1000` | Positive integer number of updates. |
-| `fit_intercept` | `True` | Learn an intercept; `False` fixes it at zero. |
+Linear and Logistic Regression are available in both versions:
 
 ```python
-import numpy as np
-from mlforge import LogisticRegression
+from mlforge import LinearRegression, LogisticRegression
 
-X = np.array([-3.0, -2.0, -1.0, 1.0, 2.0, 3.0])
-y = np.array([0, 0, 0, 1, 1, 1])
+linear = LinearRegression().fit([0, 1, 2, 3], [1, 3, 5, 7])
+print(linear.predict([4, 5]))  # [ 9. 11.]
 
-model = LogisticRegression(learning_rate=0.1, max_iter=1000).fit(X, y)
-probabilities = model.predict_proba([[-2.0], [2.0]])
-predictions = model.predict([[-2.0], [2.0]])
-accuracy = model.score(X, y)
-
-assert probabilities.shape == (2, 2)  # Columns are P(class 0), P(class 1).
-np.testing.assert_allclose(probabilities.sum(axis=1), [1.0, 1.0], atol=1e-12)
-np.testing.assert_allclose(predictions, [0, 1], atol=1e-12)
-np.testing.assert_allclose(accuracy, 1.0, atol=1e-12)
-assert model.loss_history_[-1] < model.loss_history_[0]
-print(predictions)  # [0 1]
-print(accuracy)     # 1.0
+classifier = LogisticRegression(max_iter=1000).fit([-2, -1, 1, 2], [0, 0, 1, 1])
+print(classifier.predict([-2, 2]))  # [0 1]
 ```
 
-- `fit(X, y)` returns `self` and learns `coef_`, `intercept_`, and
-  `n_features_in_`. `loss_history_` contains the initial loss followed by the
-  loss after each update, for a total of `max_iter + 1` values.
-- `predict_proba(X)` returns shape `(n_samples, 2)`, with probability columns
-  ordered as class 0 and class 1. Each row sums to one.
-- `predict(X)` returns an integer array of shape `(n_samples,)`.
-- `score(X, y)` returns classification accuracy: the fraction of correct
-  predictions. This differs from Linear Regression's R² score.
+Supervised estimators provide `fit(X, y)`, `predict(X)`, and `score(X, y)`:
+accuracy for classification and R² for regression. Logistic Regression returns
+class probabilities ordered **0 = malignant, 1 = benign** in the Breast Cancer
+examples, and predicts class 1 at a probability of at least 0.5. Ridge adds an
+L2 coefficient penalty while leaving its intercept unpenalized.
 
-Input shapes and finite numeric checks match Linear Regression. Training
-requires both classes 0 and 1; evaluation labels may contain only one class.
-Invalid labels or parameters raise `ValueError`. Prediction methods and
-scoring raise `RuntimeError` before fitting. Both models are available with
-`from mlforge import LinearRegression, LogisticRegression`.
+Supply finite numeric features and one target per row. One-dimensional feature
+input means observations of a single feature; use `[[x1, x2]]` for one row
+with two features. PCA provides projection and reconstruction, K-means predicts
+new assignments, and DBSCAN exposes fitting-row labels through `fit_predict`.
+See the [regression API guide](Update%20v2/docs/REGRESSION_API.md) and class
+docstrings for parameters, fitted attributes, validation rules, and limitations.
 
-This model has a linear decision boundary and supports binary targets only.
-It does not include regularization, automatic feature scaling, or early
-stopping. Scale features when their magnitudes differ substantially and tune
-the learning rate and iteration count. A fixed iteration count does not
-guarantee convergence; on perfectly separable data, unregularized weights
-can keep growing as loss decreases. Arithmetic overflow beyond floating-point
-range raises `ValueError` with guidance to scale inputs or reduce the step size.
+## Earlier notebook workflow and recorded results
 
-## Ridge Regression
-
-`RidgeRegression` minimizes the sum of squared errors plus the L2 penalty
-`alpha * ||coef_||²`. Its NumPy SVD implementation damps small singular
-value directions, and the intercept is not penalized. It supports a finite,
-nonnegative `alpha` (default 1.0) and `fit_intercept` (default `True`).
-
-```python
-import numpy as np
-from mlforge.ridge_regression import RidgeRegression
-
-X = np.array([[0.0], [1.0], [2.0], [3.0]])
-y = np.array([1.0, 3.0, 5.0, 7.0])
-model = RidgeRegression(alpha=1.0).fit(X, y)
-print(model.predict([[4.0], [5.0]]))
-print(model.score(X, y))
-```
-
-The estimator provides `fit`, `predict`, and `score` (R²), as well as
-`coef_`, `intercept_`, and `n_features_in_`. Ridge is imported from the
-submodule because the existing top-level package interface exports only
-Linear and Logistic Regression. Standardize features using training data
-when their units differ. Alpha zero solves ordinary least squares, but in
-rank-deficient designs its centered minimum-norm coefficient convention
-may differ from the augmented-design Linear Regression convention.
-
-## Notebook demonstrations
+The seven root notebooks retain the original learning sequence and links:
 
 | Notebook | Dataset | Demonstrates |
 | --- | --- | --- |
@@ -270,150 +154,91 @@ may differ from the augmented-design Linear Regression convention.
 | [06_extended_evaluation.ipynb](notebooks/06_extended_evaluation.ipynb) | Diabetes and Breast Cancer | Probability quality, ROC and calibration plots, threshold tradeoffs, and expanded cross-validation metrics. |
 | [07_model_selection_and_optimization.ipynb](notebooks/07_model_selection_and_optimization.ipynb) | Diabetes, Breast Cancer and synthetic data | Ridge alpha selection, coefficient shrinkage, nested cross-validation, logistic optimization sensitivity and independent scikit-learn reference comparisons. |
 
-Install all notebook dependencies with `uv sync --locked --dev`. In VS Code,
-open MLForge, use the Python and Jupyter extensions, open a notebook, and choose
-this project's `.venv` interpreter in **Select Kernel**. Restart the kernel
-and select **Run All** to reproduce its outputs. Each notebook is independent;
-the numerical order is the suggested reading order.
-
-Both datasets are bundled with scikit-learn. After the environment is
-installed, notebook execution requires no internet or external dataset files.
-Splits use `random_state=42`. Diabetes is loaded with `scaled=False`, and all
-scalers and models are fitted only on training rows. The Breast Cancer split
-is stratified. Scikit-learn supplies datasets and utilities; MLForge supplies
-the custom estimators. Notebook 07 also uses scikit-learn estimators solely
-as independent numerical references. Outputs and figures are saved for GitHub viewing.
-
-See [notebooks/README.md](notebooks/README.md) for terminal execution,
-environment setup, and reproducibility details. Notebooks 01–03 use a fixed
-train/test split. Notebook 04 adds five-fold cross-validation within the
-training partition, fitting a fresh scaler and model in each fold.
-Notebook 07 uses only the original development partitions for model selection,
-with fold-specific scaling and nested cross-validation for Ridge. Its original
-test partitions are excluded from tuning. These results do not establish
-performance on new populations.
-
-### Recorded results
-
-| Model and dataset | Training / test rows | Held-out results |
+| Model and dataset | Training / test rows | Original held-out result |
 | --- | --- | --- |
 | Linear Regression — Diabetes | 353 / 89 | R² **0.4526**, MSE **2900.1936**, RMSE **53.8534**, MAE **42.7941**. Training-mean baseline: MAE **64.0065**, RMSE **73.2225**. |
-| Logistic Regression — Breast Cancer | 455 / 114 | Accuracy **96.49%** (110/114), macro F1 **0.9627**, malignant-class recall **0.9762**. |
+| Logistic Regression — Breast Cancer | 455 / 114 | Accuracy **96.49%** (110/114), macro F1 **0.9627**, malignant recall **0.9762**; confusion matrix `[[41, 1], [3, 69]]`. |
 
-Five-fold cross-validation uses only the outer training partitions. Diabetes
-validation R² is **0.4804 ± 0.0457**; Breast Cancer validation accuracy is
-**0.9780 ± 0.0110**. The ± values are sample standard deviations across five
-folds (`ddof=1`), not confidence intervals. Their respective training-only
-baselines average R² **−0.0273** and accuracy **0.6264**. The final holdout
-checks in notebook 04 reproduce the results above without using test rows
-for cross-validation or tuning.
+Five-fold development validation gives Diabetes R² **0.4804 ± 0.0457** and
+Breast Cancer accuracy **0.9780 ± 0.0110**. These are means and sample fold
+standard deviations (`ddof=1`), not confidence intervals. Fold-specific
+scalers and baselines use fitting rows only. R², target-unit errors, and
+classification accuracy describe different tasks and cannot be ranked directly.
 
-R² compares squared prediction error with predicting the test target mean;
-accuracy measures the fraction of correct class labels. These scores describe
-different tasks and should not be compared directly. RMSE is expressed in the
-Diabetes target's units, while MSE uses squared units. The classification
-confusion matrix is `[[41, 1], [3, 69]]`, with true classes as rows and
-predicted classes as columns, ordered malignant then benign. The one malignant
-case predicted as benign is an important error despite the high accuracy.
-The classification example is educational and does not validate clinical use.
+Notebook 07 selects Ridge alpha 1 with validation RMSE 55.3742 versus 55.3946
+for OLS; nested validation gives 55.4287 versus 55.3946, so the small initial
+improvement does not establish a predictive advantage. The saved logistic
+grid's lowest mean validation log loss is 0.0685 at rate 0.1 and 2,000 updates.
+These are development analyses, not new tests on untouched populations.
+V2 notebooks 08–15 use their own internal checks or unsupervised diagnostics,
+as explained beside their saved figures and results.
 
-### Model selection and optimization results (Notebook 07)
+## Repository guide
 
-| Experiment | Result |
+| Location | Contents |
 | --- | --- |
-| Ridge alpha search | Alpha 1.0: mean validation RMSE 55.3742; alpha zero: 55.3946. |
-| Nested cross-validation | Tuned Ridge RMSE 55.4287; OLS RMSE 55.3946. |
-| Coefficient shrinkage | L2 norm falls from 71.63 at alpha zero to 15.88 at alpha 1000. |
-| Logistic optimization | Best among 15 tested configurations: learning rate 0.1, 2,000 updates; mean validation log loss 0.0685. |
-| Independent logistic solver check | Both objectives agree at log loss 0.552833; maximum probability difference about 5.6e-11. |
+| [`Update v2/src/mlforge/`](Update%20v2/src/mlforge/README.md) | V2 NumPy estimators, standardization, input contracts, and K-fold utilities |
+| [`Update v2/notebooks/`](Update%20v2/notebooks/README.md) | Fifteen independent teaching notebooks |
+| [`Update v2/tests/`](Update%20v2/tests/README.md) | V2 analytical, contract, reproducibility, and reference checks |
+| [`Update v2/scripts/check_notebooks.py`](Update%20v2/scripts/check_notebooks.py) | Optional V2 notebook validation and execution |
+| [`Update v2/docs/`](Update%20v2/docs/FINDINGS_AND_LIMITATIONS.md) | V2 data contracts, regression APIs, findings, and historical contributions |
+| [`src/mlforge/`](src/mlforge/) and [`tests/`](tests/README.md) | Earlier package and test suite |
+| [`notebooks/`](notebooks/README.md) | Seven earlier notebooks, preserved alongside V2 |
+| [`docs/`](docs/DATASETS.md) | Earlier data and interpretation guides and historical project records |
+| [`uv.lock`](uv.lock) and [`Update v2/uv.lock`](Update%20v2/uv.lock) | Separate locked environments for the two versions |
+| [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Root-package import checks and pytest on Ubuntu/Python 3.12 for pushes and PRs |
 
-Moderate regularization shrinks coefficients, but the small validation
-improvement disappears under nested cross-validation; these results do not
-support a meaningful predictive advantage over OLS. Logistic settings are
-selected on development folds, so the best validation result is not an
-independent estimate of tuned model performance. The reference comparisons
-validate representative problems rather than every possible input.
+## Validation
 
-## Validation and tests
+The current suites pass **207 tests for the root package** and **253 tests for
+V2**. These separate suites share historical tests. V2 also passes its existing
+Ruff lint and format checks
+and reaches **99.88% combined line/branch coverage** against its 97% gate.
+These results were verified locally on Python 3.11.4 during this documentation update.
 
-To build the package locally:
+The workflow badge reports the root-package CI suite. V2 tests and style checks
+are run locally using the commands above; the current GitHub Actions workflow
+does not execute V2 tests or either notebook collection. The saved notebooks
+can be read directly on GitHub, and notebook re-execution remains optional
+when only explanations are being edited.
 
-```bash
-uv build
-```
+## Datasets, attribution and access
 
-Run the tests:
+| Dataset | Source and access | Reuse information |
+|---|---|---|
+| Diabetes | [Original source](https://www4.stat.ncsu.edu/~boos/var.select/diabetes.html). Load with `sklearn.datasets.load_diabetes(as_frame=True, scaled=False)`. | The bundled description cites Efron, Hastie, Johnstone and Tibshirani (2004). We could not establish an explicit dataset-specific redistribution license from the cited documentation. The repository contains loader calls and analysis outputs. |
+| Wisconsin Diagnostic Breast Cancer | [UCI record and citation](https://doi.org/10.24432/C5DW2B). Load with `sklearn.datasets.load_breast_cancer(as_frame=True)`. | UCI lists CC BY 4.0. Dataset citation: Wolberg, Mangasarian, Street & Street (1993), UCI Machine Learning Repository. The notebooks use the scikit-learn version and its class encoding. |
 
-```bash
-uv run --locked pytest -v
-```
+See [dataset contracts](Update%20v2/docs/DATASETS.md) for feature meanings, sampling boundaries and label conventions. Numerical derivative and solver checks use deterministic synthetic data constructed in their cells or test functions.
 
-The tests live in `tests/` and are grouped by file:
+## Known limitations
 
-- `test_linear_regression.py` checks the NumPy model against analytical
-  solutions: predictions, multiple features, optional intercepts, noisy least
-  squares, R², invalid inputs, unfitted models, rank-deficient and
-  underdetermined designs, and refitting.
-- `test_logistic_regression.py` checks binary training, predictions,
-  probability shapes and class ordering, accuracy, optional intercepts, label
-  and parameter validation, numerical stability, refitting, and convergence to
-  a known nonseparable solution.
-- `test_reference_consistency.py` compares both public models with independent
-  reference calculations on deterministic synthetic data: `numpy.linalg.lstsq`
-  for correlated and rank-deficient Linear Regression designs, and loss
-  decrease and probability validity for Logistic Regression.
-- `test_additional_mathematics.py` adds ten test cases checking least-squares
-  residual orthogonality, prediction invariance under affine feature scaling
-  for full-rank designs, and logistic gradient updates against numerical
-  derivatives and an independent two-step calculation.
-- `test_ridge_regression.py` checks Ridge behavior, regularization and input
-  handling in 12 test cases.
+The original project holdouts have already been examined. The later supervised experiments choose settings within development folds and report performance on a separate internal check. Its population overlaps earlier exploratory work. Differences across these splits do not establish generalization to another clinic or collection period. The selected settings, fold variability and internal-check comparisons are calculated in the notebooks. See [findings and limitations](Update%20v2/docs/FINDINGS_AND_LIMITATIONS.md).
 
-Datasets are deterministic, and numerical assertions use floating-point
-tolerances. The models and unit tests do not rely on scikit-learn; the
-notebooks use it for datasets, utilities and independent reference comparisons.
+KNN is sensitive to scaling, trees to sample composition, and the network to initialization and update budget. Random-forest vote fractions need calibration before interpretation as risks. PCA can discard low-variance biological signals. The clustering examples use a two-dimensional projection. Euclidean distances and density thresholds therefore describe that particular representation.
 
-When adding tests, name files `test_*.py`, import the installed `mlforge`
-package, and put them in `tests/`. Pytest only collects from that folder, so
-a test file placed elsewhere will not run in CI. Add real tests alongside
-future algorithms; do not add placeholder passing tests.
+Logistic Regression is binary, unregularized, and uses a fixed iteration
+budget. Its training loss can keep falling on separable data as weights grow;
+that does not establish calibrated probabilities or generalization. The
+examples are educational and do not validate clinical use.
 
-The suite contains **178 test cases**: 57 Linear Regression,
-95 Logistic Regression, four reference checks, ten additional
-mathematical checks, and 12 Ridge Regression cases. [GitHub Actions](.github/workflows/ci.yml)
-installs the locked environment, checks both imports, and runs the complete
-suite on Ubuntu with Python 3.12. The [final audit](docs/FINAL_AUDIT.md)
-maps validation to the rubric; the [integration report](docs/FINAL_INTEGRATION.md)
-records commit evidence, results, and local changes awaiting approval.
-Historical [presentation notes](docs/PRESENTATION.md) are optional reference material.
-The earlier audit, integration report, findings and directory READMEs describe
-prior snapshots; the current test count and notebook inventory are given here.
+## Contributions and repository history
 
+The five members are **Xin, Huishan, Sandy, Jenny, and Freya**. Git history
+records Xin's package, original models, tests and notebooks; Huishan's evaluation
+and notebook explanations; Sandy's reference tests and GitHub Actions; Jenny's
+cross-validation and mathematics work; and Freya's README and project guidance.
+The [original contribution record](docs/FINAL_INTEGRATION.md#verified-contributions)
+and [V2 historical record](Update%20v2/docs/FINAL_INTEGRATION.md) provide commit evidence.
 
+The repository preserves [cross-validation PR #1](https://github.com/xinnnma/Cmor-Proj/pull/1),
+[integration PR #2](https://github.com/xinnnma/Cmor-Proj/pull/2), and subsequent
+team commits and PRs. Historical audit counts describe their dated snapshots;
+the inventories and verified counts on this homepage describe the current tree.
 
-### Reproduce Notebook 07
+## Code and data terms
 
-From the repository root, after installing the locked development environment:
-
-```bash
-uv run --locked python -m ipykernel install --user --name mlforge
-uv run --locked jupyter nbconvert --to notebook --execute \
-  --ExecutePreprocessor.kernel_name=mlforge \
-  --ExecutePreprocessor.timeout=180 --output-dir=/tmp/mlforge-notebooks \
-  notebooks/07_model_selection_and_optimization.ipynb
-```
-
-The combined notebook was executed against the unchanged original source using
-Python 3.13 and available development libraries. All 178 pytest cases pass and all seven notebooks re-execute with their saved
-results unchanged. CI runs pytest only; notebooks are not executed automatically.
-
-
-
-### Remaining implementation limitations
-
-### Remaining implementation limitations
-
-Logistic Regression has no regularization or early stopping, so weights can grow
-without bound on perfectly separable data. See
-[findings and limitations](docs/FINDINGS_AND_LIMITATIONS.md) for details.
-Notebook 07 adds numerical assertions but does not change the package API.
+See the [V2 code terms](Update%20v2/LICENSE) and
+[dataset access and terms](Update%20v2/data/README.md). The repository remains
+[xinnnma/Cmor-Proj](https://github.com/xinnnma/Cmor-Proj); the project and
+Python package names are MLForge and `mlforge`.
