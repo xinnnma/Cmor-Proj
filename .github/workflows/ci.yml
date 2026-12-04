@@ -12,9 +12,6 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: "Update v2"
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -23,7 +20,7 @@ jobs:
         uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
-          cache-dependency-glob: "Update v2/uv.lock"
+          cache-dependency-glob: "uv.lock"
 
       - name: Install Python
         run: uv python install 3.12
