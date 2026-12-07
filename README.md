@@ -58,7 +58,7 @@ Supervised models expose `fit(X, y)` and `predict(X)`. Their `score(X, y)` metho
 | `notebooks/` | Fifteen independent, executed teaching notebooks |
 | `tests/` | Analytical examples, edge cases, contracts, reproducibility and reference comparisons |
 | `scripts/check_notebooks.py` | Fresh-kernel execution and notebook-format validation |
-| `.github/workflows/ci.yml` | Locked root-environment install, package import checks and pytest with coverage on Python 3.12 for pushes and PRs |
+| `.github/workflows/ci.yml` | Locked dependency installation, package import checks, and `pytest -q` on Python 3.12 for pushes and pull requests |
 | `docs/` | Data dictionary, model interpretation, rubric evidence and original team contribution records |
 
 ## Datasets, attribution and access
