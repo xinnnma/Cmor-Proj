@@ -2,6 +2,12 @@
 
 Open a notebook with the project environment and run every cell from a fresh kernel. Follow the [setup instructions](../README.md#install-and-run). Each example can be executed independently.
 
+## Reading PCA, K-means and DBSCAN together
+
+Start with [PCA](13_pca.ipynb) to see how many directions are needed to reconstruct the original measurements. Seven components meet the 90% variance target. The clustering notebooks deliberately use two components so the groups can be plotted.
+
+On that two-dimensional representation, [K-means](14_kmeans.ipynb) assigns every specimen to a center and selects two groups by silhouette. [DBSCAN](15_dbscan.ipynb) connects points through dense neighborhoods and can leave specimens unassigned. It finds one cluster at the working radius and six at a smaller radius. Together, the results show how the grouping depends on the algorithm and its settings. Read the variance retained, subsample agreement and noise fraction alongside the cluster counts.
+
 | Notebook | Question or technique |
 |---|---|
 | [01_data_exploration](01_data_exploration.ipynb) | Explore diabetes features, missingness and associations; scale on training rows using the package scaler. |
