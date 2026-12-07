@@ -33,3 +33,6 @@ jobs:
 
       - name: Run all tests
         run: uv run --locked pytest -q
+
+      - name: Execute notebooks
+        run: uv run --locked python scripts/check_notebooks.py
