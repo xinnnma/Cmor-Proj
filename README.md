@@ -78,7 +78,7 @@ KNN is sensitive to scaling, trees to sample composition, and the network to ini
 
 ## Contributions and repository history
 
-The original team members are Xin, Huishan, Sandy, Jenny and Freya. The [contribution record](docs/FINAL_INTEGRATION.md) documents the earlier work, including [the original cross-validation PR](https://github.com/xinnnma/Cmor-Proj/pull/1), [integration PR #2](https://github.com/xinnnma/Cmor-Proj/pull/2), and [its historical Actions run](https://github.com/xinnnma/Cmor-Proj/actions/runs/43525352870). The workflow badge links to subsequent hosted checks. The [rubric evidence table](docs/EVIDENCE.md) maps the project files to the grading criteria.
+The original team members are Xin, Huishan, Sandy, Jenny and Freya. The [contribution record](docs/FINAL_INTEGRATION.md) documents the earlier work, including [the original cross-validation PR](https://github.com/xinnnma/Cmor-Proj/pull/1), [integration PR #2](https://github.com/xinnnma/Cmor-Proj/pull/2), and [its historical Actions run](https://github.com/xinnnma/Cmor-Proj/actions/runs/43525352870). The workflow badge links to subsequent hosted checks. The [project evidence index](docs/EVIDENCE.md) links to the implementation, notebooks, tests, and contribution records.
 
 ## Code and data terms
 
