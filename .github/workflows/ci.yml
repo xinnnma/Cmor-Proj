@@ -31,6 +31,12 @@ jobs:
       - name: Check package import
         run: uv run --locked python -c "from mlforge import LinearRegression, LogisticRegression; print('Import OK')"
 
+      - name: Lint Python source
+        run: uv run --locked ruff check src tests scripts
+
+      - name: Check Python formatting
+        run: uv run --locked ruff format --check src tests scripts
+
       - name: Run all tests
         run: uv run --locked pytest -q
 
