@@ -6,7 +6,7 @@ MLForge is a NumPy machine-learning package for a Rice CMOR 438 / INDE 577 group
 
 ## Install and run
 
-The package supports Python 3.11 or newer. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and clone the [team repository](https://github.com/xinnnma/Cmor-Proj). Run the project commands from the **repository root**, which now contains `pyproject.toml`, `uv.lock`, `src/`, and `notebooks/`. GitHub Actions installs the locked environment and uses Python 3.12 to check package imports, run pytest, and execute all teaching notebooks from this same directory.
+The package supports Python 3.11 or newer. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and clone the [team repository](https://github.com/xinnnma/Cmor-Proj). Run the project commands from the **repository root**, which now contains `pyproject.toml`, `uv.lock`, `src/`, and `notebooks/`. GitHub Actions installs the locked environment and uses Python 3.12 to check package imports, run Ruff lint and formatting checks, run pytest, and execute all teaching notebooks from this same directory.
 
 ```bash
 git clone https://github.com/xinnnma/Cmor-Proj.git MLForge
@@ -18,7 +18,7 @@ uv run --locked ruff format --check src tests scripts
 uv run --locked python scripts/check_notebooks.py
 ```
 
-For an existing checkout, start in the MLForge repository root and run the commands beginning with `uv sync`. Open any notebook in VS Code or Jupyter using the root `.venv` environment and choose **Restart Kernel and Run All**. Each notebook runs independently. The final command validates and executes all fifteen notebooks without changing the saved files. To save regenerated copies elsewhere, append `--output-dir executed` to that command. Run lint and formatting checks locally. GitHub Actions also runs the notebook checker. All data come with scikit-learn after the locked installation.
+For an existing checkout, start in the MLForge repository root and run the commands beginning with `uv sync`. Open any notebook in VS Code or Jupyter using the root `.venv` environment and choose **Restart Kernel and Run All**. Each notebook runs independently. The final command validates and executes all fifteen notebooks without changing the saved files. To save regenerated copies elsewhere, append `--output-dir executed` to that command. Run lint and formatting checks locally; GitHub Actions also runs both checks and the notebook checker. All data come with scikit-learn after the locked installation.
 
 ## Required algorithms and teaching notebooks
 
